@@ -714,8 +714,9 @@ def layouts():
         "footer": "Korean 2-set legends are the standard dubeolsik jamo, with JIS's own symbols on the other keys, as on a host that reads the keyboard as JIS (macOS, or ikarosu's ANSI mode elsewhere). Kana legends are the JIS kana layout. Drawn from the default keymaps, not typed out on a board. ",
     }
     ikarosu_lang = {"Backquote": lang("半角/全角"), "Lang2": lang("英数"), "Lang1": lang("かな"), "KanaMode": lang("カタカナ")}
-    ikarosu_fn = {
-        "Escape": fn("Power"), **{f"Digit{d}": fkey(i + 1) for i, d in enumerate("1234567890")}, "Minus": fkey(11), "Equal": fkey(12),
+    ikarosu_fn = {  # Plain F-keys: JIS Korean's F6–F10 meanings don't apply to ikarosu.
+        "Escape": fn("Power"), **{f"Digit{d}": plain_fkey(i + 1) for i, d in enumerate("1234567890")},
+        "Minus": plain_fkey(11), "Equal": plain_fkey(12),
         "IntlYen": fn("Ins"), "Backspace": fn("Del"), "Tab": fn("Caps"),
         "KeyI": fn("PrtSc"), "KeyO": fn("ScrLk"),
         "BracketLeft": fn("↑"), "Semicolon": fn("←"), "Quote": fn("→"), "Slash": fn("↓"),
