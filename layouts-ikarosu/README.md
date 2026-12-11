@@ -22,14 +22,14 @@ system or [bada](https://github.com/team-mirae/bada) picks the input source for 
 ## Key names
 
 The legends call keys by their caps. Their
-[canonical names](../conventions/keynames/REV1-20261025/KEYNAMES.md) are given per key in
+[canonical names](../conventions/keynames/REV2-20261211/KEYNAMES.md) are given per key in
 [LEGENDS.md](LEGENDS.md), as the name of what the key sends. Ones that read differently from the cap:
 
 | Cap | Sends | Canonical name |
 |---|---|---|
 | Fn (golden, Studio) | `MO(1)` | `KeyMomentaryLayerOne` |
 | 半角/全角 | `KC_GRV` | `KeyHankakuZenkaku` |
-| カタカナ | `KC_INT2` | `KeyJISKLangKorean` |
+| カタカナ | `KC_INT2` | `KeyJISKatakanaHiragana` |
 | ◇ / left Alt / right Alt (golden, Studio) | Option / Command / right Option | `KeyLeftAuxiliary` / `KeyLeftPrimary` / `KeyRightAuxiliary` |
 | ¥ | `KC_INT3` | `KeyLongKatakana` |
 | @ / [ / ; / : / ] (by position) | | `KeyDakuten` / `KeyHandakuten` / `KeyRe` / `KeyKe` / `KeyMu` |

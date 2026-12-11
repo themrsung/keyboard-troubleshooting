@@ -14,10 +14,9 @@ match this. The Korean 2-set and Japanese Kana legends are the standard layouts.
 
 ## Reading the tables
 
-- **Key** is the keycap. **Name** is the [canonical name](../conventions/keynames/REV1-20261025/KEYNAMES.md)
+- **Key** is the keycap. **Name** is the [canonical name](../conventions/keynames/REV2-20261211/KEYNAMES.md)
   of what the key sends by default, not of its position: the 半角/全角 cap sends `KeyHankakuZenkaku`, and the
-  カタカナ cap sends カタカナ (`KC_INT2`), which REV1 calls `KeyJISKLangKorean`, a name left from JIS Korean,
-  which used that key for Korean.
+  カタカナ cap sends `KeyJISKatakanaHiragana` (`KC_INT2`; REV1 called it `KeyJISKLangKorean`).
 - **JIS QWERTY**, **Korean 2-set** and **Japanese Kana** give the legend typed alone, then with Shift, each in
   its own code span: `` `1` `!` `` is 1, and ! with Shift. One span means Shift types the same, or nothing of
   its own. Keys that type no character (Esc, the language keys, modifiers) have the cap's legend in all three.
@@ -118,7 +117,7 @@ On macOS, ろ types _ even without Shift: the cap's \ is a PC legend
 | 英数 | `KeyJISMacEnglish` | `英数` | `英数` | `英数` | ▽ | |
 | Space | `KeySpacebar` | `Space` | `Space` | `Space` | ▽ | |
 | かな | `KeyJISMacKana` | `かな` | `かな` | `かな` | ▽ | |
-| カタカナ | `KeyJISKLangKorean` | `カタカナ` | `カタカナ` | `カタカナ` | ▽ | |
+| カタカナ | `KeyJISKatakanaHiragana` | `カタカナ` | `カタカナ` | `カタカナ` | ▽ | |
 | Alt | `KeyRightAuxiliary` | `⌥` | `⌥` | `⌥` | ▽ | |
 | Fn | `KeyMomentaryLayerOne` | `Fn` | `Fn` | `Fn` | ∈ | `KeyMomentaryLayerOne` |
 | ← | `KeyLeftArrow` | `←` | `←` | `←` | Delete | `KeyDeleteRight` |
@@ -181,7 +180,7 @@ Bottom row, left to right:
 | 無変換 | `KeyJISMuhenkan` | `無変換` | `無変換` | `無変換` |
 | Space | `KeySpacebar` | `Space` | `Space` | `Space` |
 | 変換 | `KeyJISHenkan` | `変換` | `変換` | `変換` |
-| カタカナ | `KeyJISKLangKorean` | `カタカナ` | `カタカナ` | `カタカナ` |
+| カタカナ | `KeyJISKatakanaHiragana` | `カタカナ` | `カタカナ` | `カタカナ` |
 | Control | `KeyRightControl` | `Control` | `Control` | `Control` |
 | ← | `KeyLeftArrow` | `←` | `←` | `←` |
 | ↓ | `KeyDownArrow` | `↓` | `↓` | `↓` |

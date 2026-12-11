@@ -10,13 +10,13 @@ read [CONTRIBUTING.md](CONTRIBUTING.md).
 AI agents reading or adding to the repository: see [CLAUDE.md](CLAUDE.md) (also `AGENTS.md` and `GEMINI.md`).
 
 Keys are named after the repository's conventions in [conventions/](conventions/README.md): each key
-has one canonical name, such as `KeyJISKLangKorean` for the カタカナ key, listed in
-[KEYNAMES.md](conventions/keynames/REV1-20261025/KEYNAMES.md).
+has one canonical name, such as `KeyJISKatakanaHiragana` for the カタカナ key, listed in
+[KEYNAMES.md](conventions/keynames/REV2-20261211/KEYNAMES.md).
 
 ## conventions/ — conventions
 
 The conventions this repository follows, one versioned folder per convention. So far:
-[keynames](conventions/keynames/REV1-20261025/KEYNAMES.md), what each key is called (REV1-20261025),
+[keynames](conventions/keynames/REV2-20261211/KEYNAMES.md), what each key is called (REV2-20261211),
 also as data for code in JavaScript, TypeScript and Java. [Index](conventions/README.md).
 
 ## hhkb/ — HHKB

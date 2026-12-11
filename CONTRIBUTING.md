@@ -26,8 +26,8 @@ Revisions are folders named `REV#-YYYYMMDD`, where `#` grows by one with each re
 `YYYYMMDD` is its date.
 
 - **Key names.** Name keys as in
-  [KEYNAMES.md](conventions/keynames/REV1-20261025/KEYNAMES.md). Keep the legends readers see on the
-  keycaps and add the canonical name beside them, e.g. "カタカナ (`KeyJISKLangKorean`)", or give key
+  [KEYNAMES.md](conventions/keynames/REV2-20261211/KEYNAMES.md). Keep the legends readers see on the
+  keycaps and add the canonical name beside them, e.g. "カタカナ (`KeyJISKatakanaHiragana`)", or give key
   tables a canonical-name column. Where many names repeat, a short "Key names" legend at the top of
   the file, or in the folder's README, can map the names used there to canonical ones instead.
 - **Don't rename what other tools read.** QMK keycodes, VIA and Karabiner files, browser

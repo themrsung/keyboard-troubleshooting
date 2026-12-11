@@ -28,7 +28,9 @@ says what was tried, what was measured and what works, on which hardware.
     is the standard a digest follows.
   - `testers/`: one profile per tester, with the platforms and hardware they have.
   - `conventions/`: the canonical key names, in
-    [conventions/keynames/REV1-20261025/KEYNAMES.md](conventions/keynames/REV1-20261025/KEYNAMES.md).
+    [conventions/keynames/REV2-20261211/KEYNAMES.md](conventions/keynames/REV2-20261211/KEYNAMES.md).
+    Pages written before 2026-12-11 use REV1-20261025's names; `resolve()` in REV2's code files still accepts
+    REV1's `KeyJISKLangKorean`.
 - [CONTRIBUTING.md](CONTRIBUTING.md) has the rules for adding to the repository.
 
 ## How to search it
