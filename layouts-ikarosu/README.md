@@ -8,7 +8,7 @@ keymap on the HHKB Hybrid Type-S JIS; the other boards are adapted from it.
 |---|---|---|---|
 | [Golden](LEGENDS.md) | HHKB Hybrid Type-S JIS: **the golden design** | ikarosu 1.1.1, default keymap | [light](ikarosu-golden/layout-light.png), [dark](ikarosu-golden/layout-dark.png), [HTML](ikarosu-golden/layout.html) |
 | [HHKB Studio](LEGENDS.md#hhkb-studio-ikarosu-studio) | HHKB Studio JIS | [ikarosu-studio](https://github.com/team-mirae/ikarosu-studio), default keymap | [light](ikarosu-studio/layout-light.png), [dark](ikarosu-studio/layout-dark.png), [HTML](ikarosu-studio/layout.html) |
-| [REALFORCE RC1](LEGENDS.md#realforce-rc1-jis-ikarosu-rc1) | REALFORCE RC1 JIS (not here yet) | ikarosu-rc1, bottom row only | [light](ikarosu-rc1/layout-light.png), [dark](ikarosu-rc1/layout-dark.png), [HTML](ikarosu-rc1/layout.html) |
+| [REALFORCE RC1](LEGENDS.md#realforce-rc1-jis-ikarosu-rc1) | REALFORCE RC1 JIS (not here yet) | ikarosu-rc1, default keymap (Fn layer not decided yet) | [light](ikarosu-rc1/layout-light.png), [dark](ikarosu-rc1/layout-dark.png), [HTML](ikarosu-rc1/layout.html) |
 
 The drawings come from the same renderer as the macOS ones
 ([layouts/render](../layouts/README.md#the-drawings)): the JIS cap top left, Korean 2-set bottom left and

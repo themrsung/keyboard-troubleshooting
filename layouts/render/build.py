@@ -213,14 +213,23 @@ def hhkb_jis_ikarosu(studio=False):
     return keys
 
 
-def rc1_bottom_row():
-    """The REALFORCE RC1 JIS, only the keys recorded so far: Control left of A, and the bottom row.
-    Widths are not the board's: every key is drawn 1u (Space 2.5u) until the board is measured."""
-    return place([
-        [("ControlLeft", "Control", 1.75), ("KeyA", "A")],
-        [("KeyFn", "Fn"), ("CapsLock", "Caps"), ("MetaLeft", "Win"), ("AltLeft", "Alt"), ("NonConvert", "無変換"), ("Space", "", 2.5),
-         ("Convert", "変換"), ("KanaMode", "カタカナ"), ("ControlRight", "Control"), 0.25, ("ArrowLeft", "←"), ("ArrowDown", "↓"), ("ArrowRight", "→")],
-    ])
+def realforce_rc1_jis():
+    """The REALFORCE RC1 JIS (82 keys), with its printed caps. Ids are the codes the keys send by default
+    (Backquote for 半角/全角, KanaMode for Kana, KeyFn for the RC1's own Fn). Sizes are read off Topre's
+    product photo: an F row 0.25u above the rest with 0.25u gaps, Space 3.5u, Kana and right Ctrl 1.25u,
+    and the arrows flush against right Ctrl."""
+    keys = place([[("Escape", "Esc"), 0.25] + [(f"F{i}", f"F{i}") for i in range(1, 5)] + [0.25] +
+                   [(f"F{i}", f"F{i}") for i in range(5, 9)] + [0.25] + [(f"F{i}", f"F{i}") for i in range(9, 13)] + [0.25, ("Delete", "Delete")]])
+    keys += place([
+        [("Backquote", "E/J")] + [(f"Digit{i}", str(i)) for i in "1234567890"] + [("Minus", "-"), ("Equal", "^"), ("IntlYen", "¥"), ("Backspace", "BS")],
+        [("Tab", "Tab", 1.5)] + [(f"Key{c}", c) for c in "QWERTYUIOP"] + [("BracketLeft", "@"), ("BracketRight", "[")],
+        [("CapsLock", "Caps", 1.75)] + [(f"Key{c}", c) for c in "ASDFGHJKL"] + [("Semicolon", ";"), ("Quote", ":"), ("Backslash", "]")],
+        [("ShiftLeft", "Shift", 2)] + [(f"Key{c}", c) for c in "ZXCVBNM"] + [("Comma", ","), ("Period", "."), ("Slash", "/"), ("IntlRo", "\\"), ("ArrowUp", "↑"), ("ShiftRight", "Shift")],
+        [("ControlLeft", "Ctrl"), ("KeyFn", "Fn"), ("MetaLeft", "Win"), ("AltLeft", "Alt"), ("NonConvert", "無変換"), ("Space", "", 3.5),
+         ("Convert", "変換"), ("KanaMode", "Kana", 1.25), ("ControlRight", "Ctrl", 1.25), ("ArrowLeft", "←"), ("ArrowDown", "↓"), ("ArrowRight", "→")],
+    ], y0=1.25)
+    keys.append({"id": "Enter", "us": "Enter", "x": 13.5, "y": 2.25, "w": 1.5, "h": 2, "ell": 0.25})
+    return keys
 
 
 def numpad_al21w():
@@ -766,17 +775,18 @@ def layouts():
         ],
     }
 
-    keys = rc1_bottom_row()
+    keys = realforce_rc1_jis()
     out["ikarosu-rc1"] = {
         **ikarosu_common,
-        "title": "ikarosu-rc1, the bottom row",
-        "lede": "The REALFORCE RC1 JIS's bottom row as decided on 2026-12-11, a Windows one: Fn, Caps Lock, Win, Alt, 無変換, Space, 変換, カタカナ, Control, arrows, with Control left of A. The board hasn't arrived: only these keys are recorded, and the widths aren't the board's.",
+        "title": "ikarosu-rc1, the REALFORCE RC1 JIS",
+        "lede": "The REALFORCE RC1 JIS with ikarosu's legends and the bottom row decided on 2026-12-11, a Windows one: Fn, Caps Lock, Win, Alt, 無変換, Space, 変換, カタカナ, Control, arrows, with Control left of A. The board hasn't arrived: key sizes are read off Topre's product photo, and the Fn layer isn't decided yet.",
         "keys": keys,
         "layers": [
             ("Standard", base_layer(keys, {
-                "KeyFn": lang("Fn"), "CapsLock": mod("Caps Lock"), "MetaLeft": mod("Win"), "AltLeft": mod("Alt"),
-                "NonConvert": lang("無変換"), "Space": mod(""), "Convert": lang("変換"), "KanaMode": lang("カタカナ"),
-                "ControlRight": mod("Control"),
+                **ikarosu_lang, **{f"F{i}": plain_fkey(i) for i in range(1, 13)},
+                "CapsLock": mod("Control", True), "ControlLeft": lang("Fn"), "KeyFn": mod("Caps Lock", True),
+                "MetaLeft": mod("Win"), "AltLeft": mod("Alt"), "NonConvert": lang("無変換"), "Space": mod(""),
+                "Convert": lang("変換"), "ControlRight": mod("Control"),
             })),
         ],
     }

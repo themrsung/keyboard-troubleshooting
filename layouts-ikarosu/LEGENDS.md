@@ -161,8 +161,9 @@ the pointer.
 ## REALFORCE RC1 JIS (ikarosu-rc1)
 
 ikarosu-rc1's default, as decided by the user on 2026-12-11. The board is ordered and hasn't arrived, so
-nothing here is tested, and only these keys are recorded; the other rows follow the RC1 JIS's own caps once it
-is here. Unlike the golden row, it is a Windows bottom row: 無変換 and 変換 in place of 英数 and かな, Win and
+nothing here is tested, and the drawing's key sizes are read off Topre's product photo of the RC1 JIS (82 keys).
+Every other key keeps its RC1 JIS cap and the golden design's Korean 2-set and Japanese Kana legends, and F1–F12
+are plain F-keys. Unlike the golden row, it is a Windows bottom row: 無変換 and 変換 in place of 英数 and かな, Win and
 Alt in place of Option and Command, Caps Lock next to Fn, and Control right of カタカナ.
 
 | Key | Name | JIS QWERTY | Korean 2-set | Japanese Kana |
