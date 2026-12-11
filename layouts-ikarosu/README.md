@@ -6,13 +6,19 @@ keymap on the HHKB Hybrid Type-S JIS; the other boards are adapted from it.
 
 | Layout | Keyboard | Firmware | Drawing |
 |---|---|---|---|
-| [Golden](LEGENDS.md) | HHKB Hybrid Type-S JIS: **the golden design** | ikarosu 1.1.1, default keymap | [layout.html](ikarosu-golden/layout.html) |
-| [HHKB Studio](LEGENDS.md#hhkb-studio-ikarosu-studio) | HHKB Studio JIS | [ikarosu-studio](https://github.com/team-mirae/ikarosu-studio), default keymap | [layout.html](ikarosu-studio/layout.html) |
-| [REALFORCE RC1](LEGENDS.md#realforce-rc1-jis-ikarosu-rc1) | REALFORCE RC1 JIS (not here yet) | ikarosu-rc1, bottom row only | [layout.html](ikarosu-rc1/layout.html) |
+| [Golden](LEGENDS.md) | HHKB Hybrid Type-S JIS: **the golden design** | ikarosu 1.1.1, default keymap | [light](ikarosu-golden/layout-light.png), [dark](ikarosu-golden/layout-dark.png), [HTML](ikarosu-golden/layout.html) |
+| [HHKB Studio](LEGENDS.md#hhkb-studio-ikarosu-studio) | HHKB Studio JIS | [ikarosu-studio](https://github.com/team-mirae/ikarosu-studio), default keymap | [light](ikarosu-studio/layout-light.png), [dark](ikarosu-studio/layout-dark.png), [HTML](ikarosu-studio/layout.html) |
+| [REALFORCE RC1](LEGENDS.md#realforce-rc1-jis-ikarosu-rc1) | REALFORCE RC1 JIS (not here yet) | ikarosu-rc1, bottom row only | [light](ikarosu-rc1/layout-light.png), [dark](ikarosu-rc1/layout-dark.png), [HTML](ikarosu-rc1/layout.html) |
 
 The drawings come from the same renderer as the macOS ones
 ([layouts/render](../layouts/README.md#the-drawings)): the JIS cap top left, Korean 2-set bottom left and
-Japanese Kana bottom right, Shift above each. They have no PNGs yet: `render.sh` needs Google Chrome on a Mac.
+Japanese Kana bottom right, Shift above each. The PNGs were made on Linux with Chrome's headless shell, with the
+same window width, scale and theme switch as `render.sh`, so their heights can differ slightly from the Mac ones.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="ikarosu-golden/layout-dark.png">
+  <img alt="ikarosu's golden design on the HHKB Hybrid Type-S JIS: each key with its JIS cap, Korean 2-set and Japanese Kana legends, on the Standard, Fn and Control layers" src="ikarosu-golden/layout-light.png">
+</picture>
 
 Unlike [`layouts/`](../layouts/README.md), which turns 半/全 into カタカナ for
 [JIS Korean](https://github.com/team-mirae/jis-korean), ikarosu keeps every key as printed: 半角/全角 sends
