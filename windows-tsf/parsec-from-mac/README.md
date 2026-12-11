@@ -3,6 +3,10 @@
 **Status:** open (2026-10-18). Typing works with JIS symbols; switching modes doesn't. Waiting on
 an owner decision.
 
+**Later (2026-11-02):** FKeyIME was marked abandoned in
+[`766c8e0`](https://github.com/themrsung/fkeyime/commit/766c8e072a62563265c03f14a898764830acb1ff), so this stays
+open there and won't be followed up in FKeyIME.
+
 Source: FKeyIME, [`docs/issues/parsec-from-mac.md`](https://github.com/themrsung/fkeyime/blob/440d74e/docs/issues/parsec-from-mac.md),
 commit [`440d74e`](https://github.com/themrsung/fkeyime/commit/440d74e).
 

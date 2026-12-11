@@ -4,7 +4,8 @@ Problems met while building the macOS shell of [JIS Korean](https://github.com/t
 (`mac/`, an InputMethodKit input method in Swift), with what was tried and how it ended. Collected
 from JIS Korean's commit history and its `docs/troubleshooting/` up to commit
 [`72dcc4b`](https://github.com/team-mirae/jis-korean/commit/72dcc4b) (2026-10-23). Seen on macOS 27.0
-and 27.0.1. *Measured*, *inferred* and *hypothesis* are as the source recorded them.
+and 27.0.1. *Measured*, *inferred* and *hypothesis* are as the source recorded them. Later additions come
+from jis-moonshot, bada and hhkb-ekj-trilingual; each page names its source.
 
 - [reinstall-stops-launching](reinstall-stops-launching/README.md): after a reinstall the input
   method never launches in apps that were already running; why an update still needs the input
@@ -30,6 +31,12 @@ and 27.0.1. *Measured*, *inferred* and *hypothesis* are as the source recorded t
   ABC's legends; the menu-bar badge never quite matched Apple's.
 - [press-and-hold-take-back](press-and-hold-take-back/README.md): press and hold needed the app
   to take back a typed letter; iTerm2 and Discord didn't.
+- [hid-reports-not-delivered-to-input-method](hid-reports-not-delivered-to-input-method/README.md): an input
+  method's own process mostly doesn't get a keyboard's HID input reports; a helper process does (bada).
+- [shortcuts-read-input-method-layout](shortcuts-read-input-method-layout/README.md): ⌘C read as ⌘ㅊ, because
+  apps match shortcuts on the input method's layout (JIS Moonshot).
+- [tis-select-desync](tis-select-desync/README.md): selecting an input source from a script (Hammerspoon) misses
+  about 1 in 100 switches. **Open**, a macOS bug.
 - [diagnostic-gotchas](diagnostic-gotchas/README.md): `log` in zsh, `pgrep -f`, the HIToolbox
   plist and `<private>` log lines. Has a reproduction for `pgrep -f`.
 

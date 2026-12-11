@@ -4,6 +4,10 @@
 under all three languages, but with **Remove** only, no keyboard options. On the owner's PC
 (development install) it isn't listed at all.
 
+**Later (2026-11-02):** FKeyIME was marked abandoned in
+[`766c8e0`](https://github.com/themrsung/fkeyime/commit/766c8e072a62563265c03f14a898764830acb1ff), so this stays
+open there and won't be followed up in FKeyIME.
+
 Source: FKeyIME, [`docs/issues/settings-doesnt-list-fkeyime.md`](https://github.com/themrsung/fkeyime/blob/440d74e/docs/issues/settings-doesnt-list-fkeyime.md),
 commits [`4005aa7`](https://github.com/themrsung/fkeyime/commit/4005aa7),
 [`8f5d9f8`](https://github.com/themrsung/fkeyime/commit/8f5d9f8),

@@ -27,6 +27,29 @@ also as data for code in JavaScript, TypeScript and Java. [Index](conventions/RE
 - key-legends: every key's plain, Shift and Fn output on macOS in Mac Mode, for the
   [JIS](hhkb/key-legends/hhkb-jis.md) Hybrid Type S and the [US](hhkb/key-legends/hhkb-us.md)
   Professional BT.
+- HHKB Hybrid firmware, PFU's and custom: [installing it](hhkb/hybrid-firmware-update/README.md) (E0–E3, the
+  `.hfb` file, the tool refusing the next file as "old"), [ways back to stock](hhkb/hybrid-ways-back-to-stock/README.md),
+  [the tool stuck at "Reading the keyboard information..."](hhkb/keymap-tool-stuck-reading/README.md),
+  [tools locking each other out](hhkb/one-tool-at-a-time/README.md),
+  [Bluetooth pairing order](hhkb/bluetooth-pairing-order/README.md),
+  [what macOS does differently with custom firmware](hhkb/custom-firmware-and-macos/README.md), and
+  [DIP switches resetting the keymap](hhkb/dip-switches-and-keymap/README.md).
+- [studio-firmware-update](hhkb/studio-firmware-update/README.md): the HHKB Studio's updater, and why its ROM
+  DFU erases everything.
+
+[Index](hhkb/README.md).
+
+## topre/ — Topre (REALFORCE)
+
+REALFORCE CONNECT's vendor protocol (interface 2; a remap is live before you save), why CONNECT ONLINE refuses
+a keyboard, the `.rfb` file and what CONNECT checks before installing it, and a Caps Lock LED that goes dark when
+Karabiner-Elements ignores the keyboard. [Index](topre/README.md).
+
+## linux/ — Linux
+
+A keyboard tool that can't open the keyboard (`hidraw` and a udev rule), Fcitx5's default hotkeys eating 半角/全角
+and an Apple keyboard's 英数 / かな, the evdev codes of the JIS keys, and IBus losing text at focus out.
+[Index](linux/README.md).
 
 ## via/ — VIA
 
@@ -138,7 +161,8 @@ From [JIS Korean](https://github.com/team-mirae/jis-korean)'s macOS shell: an in
 stops launching after a reinstall, fields committing bare jamo in Chrome, the カタカナ key macOS
 discards, 英数 going to ABC, making 英数 and かな run your own code without Karabiner, switch keys
 in iTerm and after login, signing and permissions, TIS calls on macOS 27, Keyboard Viewer and the
-menu-bar badge, and diagnostic gotchas.
+menu-bar badge, and diagnostic gotchas. Later, from jis-moonshot, bada and hhkb-ekj-trilingual: HID reports an
+input method's process doesn't get, ⌘C read as ⌘ㅊ, and input source switches from a script that miss 1 in 100.
 [Index](macos-input-method/README.md).
 
 ## windows-tsf/ — Windows TSF text input processors
@@ -147,7 +171,10 @@ From [FKeyIME](https://github.com/themrsung/fkeyime) and JIS Korean's Windows sh
 keep an old TIP, sign-in starting on the Microsoft IME, Settings not listing the TIP, the IMM
 compatibility layer and Korean compositions, keys lost between `OnTestKeyDown` and `OnKeyDown`,
 modifier taps a TIP never sees, LANG1/LANG2 per layout, an AutoHotkey hook taking the F-keys,
-password fields, Parsec, and development pitfalls. [Index](windows-tsf/README.md).
+password fields, Parsec, and development pitfalls. Later, from bada for Windows (a TIP listed under ja-JP):
+カタカナ presses taken for repeats, a ja-JP TIP's commit arriving after the next key, Korean shown as boxes in
+Notepad, sandboxed apps that can't read the settings, and TSF not starting over SSH.
+[Index](windows-tsf/README.md).
 
 ## mozc/ — Mozc as a conversion server
 

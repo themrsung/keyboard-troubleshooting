@@ -3,6 +3,11 @@
 **Status:** open in the input method; worked around by replacing ABC with ABC – Extended.
 Tracked as [team-mirae/jis-korean#2](https://github.com/team-mirae/jis-korean/issues/2).
 
+**Later (2026-10-27):** JIS Korean v0.3.1 sends 英数 to JIS English through its own key tap instead of relying on
+macOS's choice (commit
+[`d03bb42`](https://github.com/team-mirae/jis-korean/commit/d03bb4287b43d8bab9302a21e331f1b2283d0768), "英数 → JIS
+English via the tap"). Whether that holds with ABC enabled isn't recorded.
+
 Source: JIS Korean, commit [`0a466c2`](https://github.com/team-mirae/jis-korean/commit/0a466c2),
 [`docs/troubleshooting/macos-katakana-and-eisu.md`](https://github.com/team-mirae/jis-korean/blob/72dcc4b/docs/troubleshooting/macos-katakana-and-eisu.md),
 spec §8.2.1. macOS 27.0.1.

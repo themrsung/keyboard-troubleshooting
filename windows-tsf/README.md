@@ -7,7 +7,13 @@ F17–F20, kanji through a bundled Mozc server) and the Windows shell of
 history and `docs/issues/` up to [`440d74e`](https://github.com/themrsung/fkeyime/commit/440d74e)
 (2026-10-18), and JIS Korean's `docs/troubleshooting/windows-tsf-notes.md` and history up to
 [`72dcc4b`](https://github.com/team-mirae/jis-korean/commit/72dcc4b). The owner's PC: HHKB Studio
-JIS. *Measured*, *inferred* and *hypothesis* are as the source recorded them. Key names used in
+JIS. *Measured*, *inferred* and *hypothesis* are as the source recorded them.
+
+Later additions come from [bada](https://github.com/team-mirae/bada) and
+[bada-windows](https://github.com/team-mirae/bada-windows) (a TIP listed under ja-JP, 2026-11 and 2026-12),
+and from jis-moonshot and jis-korean after 2026-11-02. FKeyIME was marked abandoned on 2026-11-02
+([`766c8e0`](https://github.com/themrsung/fkeyime/commit/766c8e072a62563265c03f14a898764830acb1ff)), so its open
+pages below won't be followed up there. Key names used in
 these notes map to the repository's canonical names in [Key names](#key-names) below.
 
 ## Loading, installing, settings
@@ -22,6 +28,8 @@ these notes map to the repository's canonical names in [Key names](#key-names) b
   `HKCU\Software\<tip>` key.
 - [substitute-layout-ignored](substitute-layout-ignored/README.md): a profile's substitute layout
   doesn't change which layout types.
+- [notepad-korean-preedit-boxes](notepad-korean-preedit-boxes/README.md): Hangul shows as boxes in Notepad while
+  composing, from a TIP listed under Japanese. **Open.**
 
 ## Compositions and keys
 
@@ -41,6 +49,10 @@ these notes map to the repository's canonical names in [Key names](#key-names) b
   differently under the US layout.
 - [low-level-hook-takes-f-keys](low-level-hook-takes-f-keys/README.md): an AutoHotkey script's
   hook takes the F-keys first; three rounds of fixes.
+- [japanese-layout-state-keys-look-like-repeats](japanese-layout-state-keys-look-like-repeats/README.md):
+  カタカナ works once, because the Japanese layout never releases its state keys.
+- [ja-jp-commit-after-next-key](ja-jp-commit-after-next-key/README.md): classic apps get the next key before a
+  ja-JP TIP's commit; also the selection and `IS_PASSWORD` through the IMM layer.
 
 ## Privacy, performance, environment
 
@@ -53,7 +65,7 @@ these notes map to the repository's canonical names in [Key names](#key-names) b
 - [parsec-from-mac](parsec-from-mac/README.md): over Parsec from a Mac, F18–F20, 英数, かな and
   Ctrl never reach Windows. **Open.**
 - [development-pitfalls](development-pitfalls/README.md): toolchain, install script, MSI, Sandbox
-  and test pitfalls.
+  and test pitfalls, and TSF not starting over SSH.
 
 ## Key names
 

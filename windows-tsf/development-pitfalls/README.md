@@ -69,3 +69,11 @@ backslashes had become form feeds": `%ProgramData%keyidekeyide.log` for
 `@…\fkeyime.dll`) and [`6f23b78`](https://github.com/themrsung/fkeyime/commit/6f23b78). The
 mechanism for the `\f` cases is reproduced in [repro-form-feed](repro-form-feed/README.md); which
 tool wrote the mangled text isn't recorded.
+
+## Testing over SSH (bada)
+
+- **TSF works only in an interactive logon.** Over SSH (a service logon, session 0) the thread manager can't be
+  created, so a TIP test run from an SSH shell fails before it types anything. bada runs its tests in the session
+  of the user logged on at the machine through a scheduled task with an interactive logon type, on a desktop of the
+  test's own. Source: [bada `harness/windows/README.md`](https://github.com/team-mirae/bada/blob/e6f5cd2be177986dc1dfcfd614ff7ee5b64fc39e/harness/windows/README.md)
+  (commit [`52aa8e3`](https://github.com/team-mirae/bada/commit/52aa8e37cef09486aced2371d3dc1696c3941327)).

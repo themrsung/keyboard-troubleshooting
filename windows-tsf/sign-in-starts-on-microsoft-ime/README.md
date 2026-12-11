@@ -3,6 +3,10 @@
 **Status:** open (last measured 2026-10-18). The default input method override doesn't decide it
 on the owner's PC (measured twice).
 
+**Later (2026-11-02):** FKeyIME was marked abandoned in
+[`766c8e0`](https://github.com/themrsung/fkeyime/commit/766c8e072a62563265c03f14a898764830acb1ff), so this stays
+open there and won't be followed up in FKeyIME.
+
 Source: FKeyIME, [`docs/issues/sign-in-starts-on-microsoft-ime.md`](https://github.com/themrsung/fkeyime/blob/440d74e/docs/issues/sign-in-starts-on-microsoft-ime.md),
 commits [`8004c29`](https://github.com/themrsung/fkeyime/commit/8004c29), [`3aa40b0`](https://github.com/themrsung/fkeyime/commit/3aa40b0),
 [`215dffc`](https://github.com/themrsung/fkeyime/commit/215dffc), [`ac48d61`](https://github.com/themrsung/fkeyime/commit/ac48d61); spec §3.
