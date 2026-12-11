@@ -8,7 +8,7 @@
 - macOS 27, Apple Silicon (native): Mac mini M6, MacBook Air M4
 - Windows 11 Pro 25H2 (build 26200), x86 (native): Samsung Galaxy Book Pro (950XDC)
 - Arch Linux, x86_64 (native): used to read the REALFORCE X1P and to flash the HHKB Studio
-- Arch Linux, x86_64 (native), desktop with sway 1.12 and Fcitx5 5.1.23, used with a JIS keyboard
+- Arch Linux, x86_64 (native): ThinkPad X13, with sway 1.12 and Fcitx5 5.1.23, used with a JIS keyboard
 - Android (Samsung phone)
 - Android (Samsung tablet)
 
