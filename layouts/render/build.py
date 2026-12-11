@@ -1,4 +1,4 @@
-"""Draws the layouts in layouts/, layouts-windows-ko-kr/ and layouts-hhkb-us-mac-rev2/: one layout.html per layout, with every
+"""Draws the layouts in layouts/, layouts-windows-ko-kr/, layouts-hhkb-us-mac-rev2/ and layouts-ikarosu/: one layout.html per layout, with every
 key showing three legends.
 
     python3 -B layouts/render/build.py            # writes <directory>/<name>/layout.html
@@ -59,6 +59,16 @@ DUBEOLSIK = {
     "Period": (".", ">"), "Slash": ("/", "?"),
     # JIS's extra keys, by name: what the Korean layout types with them is unverified.
     "IntlYen": ("¥", None), "IntlRo": ("ろ", None),
+}
+# Korean 2-set (두벌식) with the keyboard read as JIS, as the ikarosu layouts assume: jamo on the
+# letters, and JIS's own symbols elsewhere (what the JIS caps print).
+KO_2SET_JIS = {
+    **{k: v for k, v in DUBEOLSIK.items() if k.startswith("Key")},
+    **{f"Digit{d}": (d, s) for d, s in zip("123456789", '!"#$%&\'()')}, "Digit0": ("0", None),
+    "Minus": ("-", "="), "Equal": ("^", "~"), "IntlYen": ("¥", "|"),
+    "BracketLeft": ("@", "`"), "BracketRight": ("[", "{"),
+    "Semicolon": (";", "+"), "Quote": (":", "*"), "Backslash": ("]", "}"),
+    "Comma": (",", "<"), "Period": (".", ">"), "Slash": ("/", "?"), "IntlRo": ("\\", "_"),
 }
 # JIS Korean's F6–F10 (spec §6).
 F_KEYS = {6: "한글", 7: "한자", 8: "두벌식", 9: "전각", 10: "반각"}
@@ -182,6 +192,35 @@ def hhkb_jis():
     ])
     keys.append({"id": "Enter", "us": "Enter", "x": 13.5, "y": 1, "w": 1.5, "h": 2, "ell": 0.25})
     return keys
+
+
+def hhkb_jis_ikarosu(studio=False):
+    """An HHKB JIS (Hybrid Type-S, or the Studio with studio=True) with its JIS caps and ikarosu's
+    bottom row: Fn, 半角/全角, ◇, Alt, 英数, Space, かな, カタカナ, Alt, Fn, arrows. Ids are the codes the
+    keys send by default (Backquote for 半角/全角, KanaMode for カタカナ)."""
+    rows = [
+        [("Escape", "Esc")] + [(f"Digit{i}", str(i)) for i in "1234567890"] + [("Minus", "-"), ("Equal", "^"), ("IntlYen", "¥"), ("Backspace", "BS")],
+        [("Tab", "Tab", 1.5)] + [(f"Key{c}", c) for c in "QWERTYUIOP"] + [("BracketLeft", "@"), ("BracketRight", "[")],
+        [("ControlLeft", "Control", 1.75)] + [(f"Key{c}", c) for c in "ASDFGHJKL"] + [("Semicolon", ";"), ("Quote", ":"), ("Backslash", "]")],
+        [("ShiftLeft", "Shift", 2)] + [(f"Key{c}", c) for c in "ZXCVBNM"] + [("Comma", ","), ("Period", "."), ("Slash", "/"), ("IntlRo", "\\"), ("ArrowUp", "↑"), ("ShiftRight", "Shift")],
+        [("KeyHHKBLeftFunction", "Fn"), 0.25, ("Backquote", "半/全"), ("AltLeft", "◇"), ("MetaLeft", "Alt"), ("Lang2", "英数"), ("Space", "", 2.5),
+         ("Lang1", "かな"), ("KanaMode", "カタカナ"), ("AltRight", "Alt"), ("KeyHHKBRightFunction", "Fn"), 0.25, ("ArrowLeft", "←"), ("ArrowDown", "↓"), ("ArrowRight", "→")],
+    ]
+    if studio:
+        rows.append([4.75, ("KeyLeftMouseButton", "LB", 1.5), ("KeyHHKBFunctionTwo", "", 1), ("KeyRightMouseButton", "RB", 1.5)])
+    keys = place(rows)
+    keys.append({"id": "Enter", "us": "Enter", "x": 13.5, "y": 1, "w": 1.5, "h": 2, "ell": 0.25})
+    return keys
+
+
+def rc1_bottom_row():
+    """The REALFORCE RC1 JIS, only the keys recorded so far: Control left of A, and the bottom row.
+    Widths are not the board's: every key is drawn 1u (Space 2.5u) until the board is measured."""
+    return place([
+        [("ControlLeft", "Control", 1.75), ("KeyA", "A")],
+        [("KeyFn", "Fn"), ("CapsLock", "Caps"), ("MetaLeft", "Win"), ("AltLeft", "Alt"), ("NonConvert", "無変換"), ("Space", "", 2.5),
+         ("Convert", "変換"), ("KanaMode", "カタカナ"), ("ControlRight", "Control"), 0.25, ("ArrowLeft", "←"), ("ArrowDown", "↓"), ("ArrowRight", "→")],
+    ])
 
 
 def numpad_al21w():
@@ -663,6 +702,80 @@ def layouts():
                 "ControlLeft": lang("Fn"), "ControlRight": lang("Fn"), "Space": lang("変換"),
                 "AltLeft": lang("無変換"), "KeyX": fn("Alt", "left"), "MetaLeft": lang("カタカナ"), "KeyZ": fn("Win", "left"),
                 "AltRight": send("IntlYen"), "MetaRight": send("Backslash"), "KeyWINMenu": send("IntlRo"),
+            })),
+        ],
+    }
+    ikarosu_common = {
+        "dir": "layouts-ikarosu",
+        "cap_legend": "the JIS key cap (JIS QWERTY)",
+        "korean": KO_2SET_JIS,
+        "ko_legend": "Korean 2-set (dubeolsik), with the keyboard read as JIS (Shift above)",
+        "kana_legend": "Japanese Kana (Shift above)",
+        "footer": "Korean 2-set legends are the standard dubeolsik jamo, with JIS's own symbols on the other keys, as on a host that reads the keyboard as JIS (macOS, or ikarosu's ANSI mode elsewhere). Kana legends are the JIS kana layout. Drawn from the default keymaps, not typed out on a board. ",
+    }
+    ikarosu_lang = {"Backquote": lang("半角/全角"), "Lang2": lang("英数"), "Lang1": lang("かな"), "KanaMode": lang("カタカナ")}
+    ikarosu_fn = {
+        "Escape": fn("Power"), **{f"Digit{d}": fkey(i + 1) for i, d in enumerate("1234567890")}, "Minus": fkey(11), "Equal": fkey(12),
+        "IntlYen": fn("Ins"), "Backspace": fn("Del"), "Tab": fn("Caps"),
+        "KeyI": fn("PrtSc"), "KeyO": fn("ScrLk"),
+        "BracketLeft": fn("↑"), "Semicolon": fn("←"), "Quote": fn("→"), "Slash": fn("↓"),
+        "KeyK": fn("Home"), "KeyL": fn("PgUp"), "Comma": fn("End"), "Period": fn("PgDn"),
+        "KeyH": fn("*"), "KeyJ": fn("/"), "KeyN": fn("+"), "KeyM": fn("−"), "Enter": fn("Enter", "keypad"),
+        "KeyA": fn("Vol−"), "KeyS": fn("Vol+"), "KeyD": fn("Mute"), "KeyF": fn("⏏"),
+        "ArrowUp": fn("Shift", "right"), "ArrowLeft": fn("Del"), "ArrowDown": fn("⌘", "right"), "ArrowRight": fn("Control", "right"),
+        "ControlLeft": lang("Control", "layer"), "KeyHHKBLeftFunction": lang("Fn"), "KeyHHKBRightFunction": lang("Fn"),
+    }
+    ikarosu_base = {
+        **ikarosu_lang, "KeyHHKBLeftFunction": lang("Fn"), "KeyHHKBRightFunction": lang("Fn"), "Space": mod(""),
+        "AltLeft": mod("⌥"), "MetaLeft": mod("⌘"), "AltRight": mod("⌥"),
+    }
+
+    keys = hhkb_jis_ikarosu()
+    out["ikarosu-golden"] = {
+        **ikarosu_common,
+        "title": "ikarosu, the golden design",
+        "lede": "ikarosu's default keymap on the HHKB Hybrid Type-S JIS (firmware 1.1.1): every key as printed, one keycode per language key (半角/全角, 英数, かな, カタカナ), ◇ and the left Alt as ⌥ and ⌘, and the HHKB Fn layer.",
+        "keys": keys,
+        "layers": [
+            ("Standard", base_layer(keys, ikarosu_base)),
+            ("Fn (hold either Fn)", fn_layer(keys, {
+                **ikarosu_fn, "KeyQ": fn("BT", "pair"), "KeyP": fn("▶︎❚❚"), "ShiftRight": fn("ANSI", "mode on"),
+            })),
+            ("Control layer (hold Fn, then Control)", fn_layer(keys, {
+                **{f"Digit{i}": fn(f"BT {i}") for i in range(1, 5)}, "Digit0": fn("USB"),
+                "KeyHHKBLeftFunction": lang("Fn"), "KeyHHKBRightFunction": lang("Fn"), "ControlLeft": lang("Control", "layer"),
+            })),
+        ],
+    }
+
+    keys = hhkb_jis_ikarosu(studio=True)
+    studio_thumbs = {"KeyLeftMouseButton": mod("Left click"), "KeyHHKBFunctionTwo": lang("Scroll"), "KeyRightMouseButton": mod("Right click")}
+    out["ikarosu-studio"] = {
+        **ikarosu_common,
+        "title": "ikarosu-studio, adapted from the golden design",
+        "lede": "ikarosu-studio's default keymap on the HHKB Studio JIS (1743e78): the golden bottom row and Fn layer, with Pause on Fn+P, Bluetooth pairing on Fn+Control+Q, no ANSI mode, and the pointing-stick buttons below Space (the middle one scrolls with the stick while held).",
+        "keys": keys,
+        "layers": [
+            ("Standard", base_layer(keys, {**ikarosu_base, **studio_thumbs})),
+            ("Fn (hold either Fn)", fn_layer(keys, {**ikarosu_fn, "KeyP": fn("Pause"), **studio_thumbs})),
+            ("Control layer (hold Fn, then Control)", fn_layer(keys, {
+                **{f"Digit{i}": fn(f"BT {i}") for i in range(1, 5)}, "Digit0": fn("USB"), "KeyQ": fn("BT", "pair"),
+                "KeyHHKBLeftFunction": lang("Fn"), "KeyHHKBRightFunction": lang("Fn"), "ControlLeft": lang("Control", "layer"), **studio_thumbs,
+            })),
+        ],
+    }
+
+    keys = rc1_bottom_row()
+    out["ikarosu-rc1"] = {
+        **ikarosu_common,
+        "title": "ikarosu-rc1, the bottom row",
+        "lede": "The REALFORCE RC1 JIS's bottom row as decided on 2026-12-11, a Windows one: Fn, Caps Lock, Win, Alt, 無変換, Space, 変換, カタカナ, Control, arrows, with Control left of A. The board hasn't arrived: only these keys are recorded, and the widths aren't the board's.",
+        "keys": keys,
+        "layers": [
+            ("Standard", base_layer(keys, {
+                "KeyFn": lang("Fn"), "CapsLock": mod("Caps Lock"), "MetaLeft": mod("Win"), "AltLeft": mod("Alt"),
+                "NonConvert": lang("無変換"), "Space": mod(""), "Convert": lang("変換"), "KanaMode": lang("カタカナ"),
+                "ControlRight": mod("Control"),
             })),
         ],
     }

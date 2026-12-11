@@ -4,11 +4,15 @@ Key legends for keyboards running [ikarosu](https://github.com/team-mirae/ikaros
 input layouts: JIS QWERTY, Korean 2-set (두벌식) and Japanese Kana. The golden design is ikarosu's own default
 keymap on the HHKB Hybrid Type-S JIS; the other boards are adapted from it.
 
-| Layout | Keyboard | Firmware |
-|---|---|---|
-| [Golden](LEGENDS.md) | HHKB Hybrid Type-S JIS: **the golden design** | ikarosu 1.1.1, default keymap |
-| [HHKB Studio](LEGENDS.md#hhkb-studio-ikarosu-studio) | HHKB Studio JIS | [ikarosu-studio](https://github.com/team-mirae/ikarosu-studio), default keymap |
-| [REALFORCE RC1](LEGENDS.md#realforce-rc1-jis-ikarosu-rc1) | REALFORCE RC1 JIS (not here yet) | ikarosu-rc1, bottom row only |
+| Layout | Keyboard | Firmware | Drawing |
+|---|---|---|---|
+| [Golden](LEGENDS.md) | HHKB Hybrid Type-S JIS: **the golden design** | ikarosu 1.1.1, default keymap | [layout.html](ikarosu-golden/layout.html) |
+| [HHKB Studio](LEGENDS.md#hhkb-studio-ikarosu-studio) | HHKB Studio JIS | [ikarosu-studio](https://github.com/team-mirae/ikarosu-studio), default keymap | [layout.html](ikarosu-studio/layout.html) |
+| [REALFORCE RC1](LEGENDS.md#realforce-rc1-jis-ikarosu-rc1) | REALFORCE RC1 JIS (not here yet) | ikarosu-rc1, bottom row only | [layout.html](ikarosu-rc1/layout.html) |
+
+The drawings come from the same renderer as the macOS ones
+([layouts/render](../layouts/README.md#the-drawings)): the JIS cap top left, Korean 2-set bottom left and
+Japanese Kana bottom right, Shift above each. They have no PNGs yet: `render.sh` needs Google Chrome on a Mac.
 
 Unlike [`layouts/`](../layouts/README.md), which turns 半/全 into カタカナ for
 [JIS Korean](https://github.com/team-mirae/jis-korean), ikarosu keeps every key as printed: 半角/全角 sends

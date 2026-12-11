@@ -1,6 +1,7 @@
 #!/bin/sh
-# Renders each layouts/<name>/layout.html, layouts-windows-ko-kr/<name>/layout.html and
-# layouts-hhkb-us-mac-rev2/<name>/layout.html to layout-light.png and layout-dark.png, and
+# Renders each layouts/<name>/layout.html, layouts-windows-ko-kr/<name>/layout.html,
+# layouts-hhkb-us-mac-rev2/<name>/layout.html and layouts-ikarosu/<name>/layout.html to
+# layout-light.png and layout-dark.png, and
 # hhkb/key-legends/<name>.html and configfiles/<folder>/<name>.html to <name>-light.png and
 # <name>-dark.png, at 3x, with headless Google Chrome. Run build.py first.
 set -eu
@@ -9,7 +10,7 @@ chrome="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 width=1240
-for page in "$here"/../*/layout.html "$here"/../../layouts-windows-ko-kr/*/layout.html "$here"/../../layouts-hhkb-us-mac-rev2/*/layout.html "$here"/../../hhkb/key-legends/*.html "$here"/../../configfiles/*/*.html; do
+for page in "$here"/../*/layout.html "$here"/../../layouts-windows-ko-kr/*/layout.html "$here"/../../layouts-hhkb-us-mac-rev2/*/layout.html "$here"/../../layouts-ikarosu/*/layout.html "$here"/../../hhkb/key-legends/*.html "$here"/../../configfiles/*/*.html; do
   [ -f "$page" ] || continue
   out=${page%.html}
   [ "$(basename "$page")" = layout.html ] && out="$(dirname "$page")/layout"
