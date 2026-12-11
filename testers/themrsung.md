@@ -1,7 +1,7 @@
 # themrsung
 
 - GitHub: [@themrsung](https://github.com/themrsung)
-- Email: themrsung@gmail.com
+- Email: mj@teammirae.com
 
 ## Platforms
 

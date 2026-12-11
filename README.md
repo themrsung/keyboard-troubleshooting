@@ -7,6 +7,7 @@ keyboards, on macOS: getting カタカナ, 英数, かな, ¥ and ろ onto keybo
 
 Each issue, suggestion or proposal has its own folder inside its category. Before contributing,
 read [CONTRIBUTING.md](CONTRIBUTING.md).
+AI agents reading or adding to the repository: see [CLAUDE.md](CLAUDE.md) (also `AGENTS.md` and `GEMINI.md`).
 
 Keys are named after the repository's conventions in [conventions/](conventions/README.md): each key
 has one canonical name, such as `KeyJISKLangKorean` for the カタカナ key, listed in
