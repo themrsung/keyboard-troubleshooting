@@ -1,0 +1,31 @@
+# ikarosu layouts
+
+Key legends for keyboards running [ikarosu](https://github.com/team-mirae/ikarosu) and its ports, under three
+input layouts: JIS QWERTY, Korean 2-set (두벌식) and Japanese Kana. The golden design is ikarosu's own default
+keymap on the HHKB Hybrid Type-S JIS; the other boards are adapted from it.
+
+| Layout | Keyboard | Firmware |
+|---|---|---|
+| [Golden](LEGENDS.md) | HHKB Hybrid Type-S JIS: **the golden design** | ikarosu 1.1.1, default keymap |
+| [HHKB Studio](LEGENDS.md#hhkb-studio-ikarosu-studio) | HHKB Studio JIS | [ikarosu-studio](https://github.com/team-mirae/ikarosu-studio), default keymap |
+| [REALFORCE RC1](LEGENDS.md#realforce-rc1-jis-ikarosu-rc1) | REALFORCE RC1 JIS (not here yet) | ikarosu-rc1, bottom row only |
+
+Unlike [`layouts/`](../layouts/README.md), which turns 半/全 into カタカナ for
+[JIS Korean](https://github.com/team-mirae/jis-korean), ikarosu keeps every key as printed: 半角/全角 sends
+半角/全角, and カタカナ sends カタカナ. Each language key sends one keycode of its own, and the operating
+system or [bada](https://github.com/team-mirae/bada) picks the input source for it.
+
+## Key names
+
+The legends call keys by their caps. Their
+[canonical names](../conventions/keynames/REV1-20261025/KEYNAMES.md) are given per key in
+[LEGENDS.md](LEGENDS.md), as the name of what the key sends. Ones that read differently from the cap:
+
+| Cap | Sends | Canonical name |
+|---|---|---|
+| Fn (golden, Studio) | `MO(1)` | `KeyMomentaryLayerOne` |
+| 半角/全角 | `KC_GRV` | `KeyHankakuZenkaku` |
+| カタカナ | `KC_INT2` | `KeyJISKLangKorean` |
+| ◇ / left Alt / right Alt (golden, Studio) | Option / Command / right Option | `KeyLeftAuxiliary` / `KeyLeftPrimary` / `KeyRightAuxiliary` |
+| ¥ | `KC_INT3` | `KeyLongKatakana` |
+| @ / [ / ; / : / ] (by position) | | `KeyDakuten` / `KeyHandakuten` / `KeyRe` / `KeyKe` / `KeyMu` |

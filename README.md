@@ -119,6 +119,12 @@ and an Apple keyboard's 英数 / かな, the evdev codes of the JIS keys, and IB
   measured HHKB Professional BT (US) with one Karabiner-Elements rule: カタカナ, 英数 and かな on a
   tap of left ◇, left ◆ and right ◆, ろ on right Shift and ¥ on `` ` ``.
 
+## layouts-ikarosu/ — key legends for ikarosu keyboards
+
+- [LEGENDS](layouts-ikarosu/LEGENDS.md): every key of ikarosu's default keymap (HHKB Hybrid Type-S
+  JIS, the golden design) under JIS QWERTY, Korean 2-set and Japanese Kana, with its Fn layer, and
+  where the HHKB Studio and REALFORCE RC1 ports differ.
+
 ## layouts-mobile-korean-flick/ — a Korean flick keyboard for phones
 
 - [korean-flick-golden](layouts-mobile-korean-flick/korean-flick-golden/README.md): the golden

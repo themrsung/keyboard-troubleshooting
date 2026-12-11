@@ -21,8 +21,8 @@ says what was tried, what was measured and what works, on which hardware.
   - Operating systems and input methods: `macos-input-method/` (InputMethodKit), `windows-tsf/` (TSF text input
     processors), `linux/` (hidraw, Fcitx5, IBus), `mozc/`.
   - Layouts and settings: `layouts/`, `layouts-windows-ko-kr/`, `layouts-hhkb-us-mac-rev2/`,
-    `layouts-mobile-korean-flick/` (proposals), and `configfiles/` (the settings actually used on a specific
-    keyboard).
+    `layouts-mobile-korean-flick/` (proposals), `layouts-ikarosu/` (legends of ikarosu's keymaps), and
+    `configfiles/` (the settings actually used on a specific keyboard).
   - `utils/`: small tools (key testers, health checks).
   - `digests/`: what changed across the keyboard repositories over a time window. [digests/README.md](digests/README.md)
     is the standard a digest follows.
